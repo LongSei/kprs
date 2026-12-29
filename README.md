@@ -75,11 +75,22 @@ constant margin. Uniformly worse, not progressively worse. The ratio of the two
 slopes, 1.46, is unchanged by the correction, because a common attenuation
 factor cancels when both are regressed on the same prior.
 
-`data/results/almanac_attenuation.json` holds that check. Note what it cost: an
-earlier version of this file claimed both slopes were below one at 12.5 and 3.3
-standard errors, from the uncorrected regression. The fusion head's compression
-was entirely an artefact of measurement error in the prior, and that half of
-the claim is withdrawn.
+Both readings are robust to R, in opposite directions, which is worth checking
+because the distance below one is `(R - b)/se` and so moves linearly with R. The
+reliability's own 95% interval across drugs is [0.788, 0.913]. Over it the ridge
+head stays between 6.1 and 9.9 standard errors below one, reaching two only at
+R = 0.653; the fusion head runs from 1.7 standard errors above one to 1.3 below
+it, reaching two only at R = 0.944. Both thresholds are outside the interval, so
+neither conclusion turns on where R sits inside it.
+
+`data/results/almanac_attenuation.json` holds that check and the sweep. Two
+things about it are corrections to earlier versions of this file. It once
+claimed both slopes were below one at 12.5 and 3.3 standard errors, from the
+uncorrected regression; and it then said the fusion head's compression was
+*entirely* measurement error, which overshoots -- at the top of R's range about
+1.3 standard errors of compression remain, short of significance but not
+nothing. The defensible statement is that the fusion slope is consistent with
+one across the plausible range, not that the effect is absent.
 
 `data/results/almanac_margin_test.json` holds that test, and it is worth saying
 what it replaced. An earlier reading of this screen said the heads overtake the

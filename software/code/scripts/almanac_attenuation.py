@@ -15,6 +15,23 @@ so the reliability of the prior's own per-drug score is the whole question.
 Error in the head's score, the Y here, inflates the standard error and does not
 bias the slope, so it is reported for context only.
 
+WHICH UNCERTAINTY ON THE RELIABILITY MATTERS
+  Not the spread of the estimate across random splits: averaging over more
+  splits drives that toward zero and it says nothing about how well 81 drugs
+  pin the correlation down. What matters is sampling uncertainty over the
+  drugs, which does not shrink with more splits, so the interval here comes
+  from a Fisher z transform on the number of drugs and is propagated through
+  Spearman-Brown.
+
+HOW THE TWO CONCLUSIONS DEPEND ON IT, IN OPPOSITE DIRECTIONS
+  The corrected slope is b/R and its standard error se/R, so the distance below
+  one is (1 - b/R)/(se/R) = (R - b)/se, linear in R with slope 1/se. The ridge
+  head therefore needs R not too LOW, and the fusion head needs R not too HIGH:
+  every 0.01 of R moves the fusion head about 0.01/0.0423 = 0.24 standard
+  errors toward significance. An earlier version of this file had that the
+  wrong way round and said the fusion conclusion did not need room in the
+  estimate; it is the one that needs it most.
+
 HOW RELIABILITY IS ESTIMATED
   Split the cell lines in half at random, score every drug twice, once in each
   half, and correlate the two scores across drugs. That is the reliability of a
@@ -67,7 +84,7 @@ def per_drug_pcc(R, mask, preds, cells) -> np.ndarray:
     return out
 
 
-def reliability(R, mask, preds, rng) -> dict:
+def reliability(R, mask, preds, rng, n_drugs: int) -> dict:
     halves = []
     n = R.shape[0]
     for _ in range(N_SPLITS):
@@ -78,8 +95,17 @@ def reliability(R, mask, preds, rng) -> dict:
         if ok.sum() > 10:
             halves.append(np.corrcoef(pa[ok], pb[ok])[0, 1])
     h = float(np.mean(halves))
-    return {"r_half_mean": h, "r_half_sd": float(np.std(halves)),
-            "r_full_spearman_brown": float(2 * h / (1 + h)),
+    sb = lambda r: 2 * r / (1 + r)
+    # Drug-level sampling interval, which is the one that bounds the claims.
+    # Fisher z on the number of drugs scored in both halves; the across-split
+    # sd is reported too but is not what the conclusions turn on.
+    z, sez = np.arctanh(h), 1.0 / np.sqrt(max(n_drugs - 3, 1))
+    lo, hi = np.tanh(z - 1.96 * sez), np.tanh(z + 1.96 * sez)
+    return {"r_half_mean": h, "r_half_sd_across_splits": float(np.std(halves)),
+            "n_drugs_for_ci": int(n_drugs),
+            "r_half_ci95": [float(lo), float(hi)],
+            "r_full_spearman_brown": float(sb(h)),
+            "r_full_ci95": [float(sb(lo)), float(sb(hi))],
             "splits_used": len(halves)}
 
 
@@ -90,12 +116,19 @@ def main() -> None:
     prior_preds = baseline_cell_mean(R, mask)
     rng = np.random.default_rng(0)
 
-    rel = reliability(R, mask, prior_preds, rng)
+    n_drugs = int(np.isfinite(per_drug_pcc(R, mask, prior_preds,
+                                      np.arange(R.shape[0]))).sum())
+    rel = reliability(R, mask, prior_preds, rng, n_drugs)
     rf = rel["r_full_spearman_brown"]
     print(f"  prior reliability, {rel['splits_used']} random half-splits")
-    print(f"    half-split r      {rel['r_half_mean']:.4f} "
-          f"(sd {rel['r_half_sd']:.4f})")
-    print(f"    Spearman-Brown    {rf:.4f}  <- the attenuation factor\n")
+    print(f"    half-split r      {rel['r_half_mean']:.4f}  "
+          f"95% CI over {rel['n_drugs_for_ci']} drugs "
+          f"[{rel['r_half_ci95'][0]:.4f}, {rel['r_half_ci95'][1]:.4f}]")
+    print(f"    Spearman-Brown R  {rf:.4f}  "
+          f"[{rel['r_full_ci95'][0]:.4f}, {rel['r_full_ci95'][1]:.4f}]"
+          f"  <- the attenuation factor")
+    print(f"    (across-split sd {rel['r_half_sd_across_splits']:.4f}, which "
+          f"shrinks with more splits and is NOT what bounds the claims)\n")
 
     res = json.loads((ROOT / "data" / "results"
                       / "almanac_margin_test.json").read_text())
@@ -119,6 +152,32 @@ def main() -> None:
         print(f"    corrected  {cs:.4f} +/- {cse:.4f}  "
               f"({below:5.1f} SE below 1)  -> "
               f"{'SURVIVES' if out['heads'][key]['survives'] else 'DOES NOT SURVIVE'}")
+
+    # The sweep. (R - b)/se is linear in R, so a reader can redo this by hand,
+    # but printing it removes the need to and makes the breaking point explicit.
+    lo, hi = rel["r_full_ci95"]
+    print(f"\n  how each conclusion moves with R, over its 95% interval "
+          f"[{lo:.3f}, {hi:.3f}]")
+    print(f"    {'R':>6} {'ridge slope':>12} {'SE<1':>7} {'fusion slope':>13} {'SE<1':>7}")
+    sweep = []
+    for Rv in [lo, 0.80, 0.85, rf, 0.90, hi, 1.0]:
+        row = {"R": float(Rv)}
+        for key, tag in (("ridge_raw", "ridge"), ("fusion_raw", "fusion")):
+            b = res[key]["T2"]["ols_slope"]; se = res[key]["T2"]["slope_se"]
+            row[tag] = {"slope": float(b / Rv), "se_below_one": float((Rv - b) / se)}
+        sweep.append(row)
+        print(f"    {Rv:6.3f} {row['ridge']['slope']:12.4f} "
+              f"{row['ridge']['se_below_one']:7.2f} {row['fusion']['slope']:13.4f} "
+              f"{row['fusion']['se_below_one']:7.2f}")
+    out["sensitivity"] = sweep
+    # Where each conclusion would fail, at the 2 SE line.
+    out["breaks_at_R"] = {}
+    for key, tag in (("ridge_raw", "ridge"), ("fusion_raw", "fusion")):
+        b = res[key]["T2"]["ols_slope"]; se = res[key]["T2"]["slope_se"]
+        out["breaks_at_R"][tag] = {"below_one_needs_R_above": float(b + 2 * se),
+                                   "in_ci": bool(lo <= b + 2 * se <= hi)}
+        print(f"    {tag}: reaches 2 SE below one at R = {b + 2 * se:.3f}"
+              f" ({'inside' if lo <= b + 2*se <= hi else 'outside'} the interval)")
 
     ratio_obs = res["fusion_raw"]["T2"]["ols_slope"] / res["ridge_raw"]["T2"]["ols_slope"]
     ratio_cor = slopes["fusion_raw"] / slopes["ridge_raw"]
