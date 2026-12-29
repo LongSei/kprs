@@ -1,0 +1,35 @@
+{
+ "prior_reliability": {
+  "r_half_mean": 0.760882537030593,
+  "r_half_sd": 0.06944009528139457,
+  "r_full_spearman_brown": 0.8642058979285269,
+  "splits_used": 400
+ },
+ "heads": {
+  "ridge_raw": {
+   "name": "ridge head",
+   "observed_slope": 0.5872652848927974,
+   "observed_se": 0.032952674648349264,
+   "corrected_slope": 0.6795432503995321,
+   "corrected_se": 0.03813058291702908,
+   "se_below_one_observed": 12.525074808392775,
+   "se_below_one_corrected": 8.404192254227308,
+   "survives": true
+  },
+  "fusion_raw": {
+   "name": "fusion head",
+   "observed_slope": 0.8596880559753585,
+   "observed_se": 0.042333908990213234,
+   "corrected_slope": 0.9947722620685678,
+   "corrected_se": 0.048985906126868865,
+   "se_below_one_observed": 3.3144103006665153,
+   "se_below_one_corrected": 0.1067192248703702,
+   "survives": false
+  }
+ },
+ "ratio": {
+  "observed": 1.4638836622741809,
+  "corrected": 1.4638836622741809,
+  "note": "a common attenuation factor cancels in the ratio, so this is unchanged by the correction"
+ }
+}

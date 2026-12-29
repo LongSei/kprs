@@ -54,14 +54,32 @@ Wilcoxon. The fusion head's interval overlaps the prior's, so the paired test
 is what licenses the claim, not the intervals. The two ridge target forms
 differ by 0.0001, so the failure is not an artefact of target scaling.
 
-The heads fail by a slope, not by looking in the wrong place. Across all 81
-drugs each head's per-drug correlation rises steeply with the prior's own
-(rho = 0.90 and 0.91), so neither finds structure the prior misses; the
-regression slopes of head on prior are 0.59 +/- 0.03 and 0.86 +/- 0.04, below
-one by 12.5 and 3.3 standard errors. So a head falls further behind the easier
-a drug is, and its wins sit where the prior is weakest: by quartile of the
-prior's own score the ridge head wins 0.55, 0.25, 0.00, 0.00 and the fusion
-head 0.30, 0.25, 0.15, 0.10.
+Neither head fails by looking in the wrong place. Across all 81 drugs each
+head's per-drug correlation rises with the prior's own (rho = 0.90 and 0.91),
+so neither finds structure the prior misses. They differ in how they fall
+short, and reading that off the raw regression would be wrong: regressing head
+on prior attenuates toward zero because the prior is itself a per-drug
+estimate. Dividing by its reliability, which 400 random half-splits of the cell
+lines put at 0.864 after Spearman-Brown:
+
+| | raw slope | corrected | below 1 |
+| --- | --- | --- | --- |
+| Ridge head | 0.587 +/- 0.033 | **0.680 +/- 0.038** | 8.4 SE |
+| Fusion head | 0.860 +/- 0.042 | **0.995 +/- 0.049** | 0.1 SE |
+
+So the ridge head really does fall further behind the easier a drug is, and by
+quartile of the prior's own score it wins on 0.55, 0.25, 0.00, 0.00 of drugs.
+The fusion head does not: corrected, its slope is indistinguishable from one,
+so it tracks the prior across the whole range and sits below it by a roughly
+constant margin. Uniformly worse, not progressively worse. The ratio of the two
+slopes, 1.46, is unchanged by the correction, because a common attenuation
+factor cancels when both are regressed on the same prior.
+
+`data/results/almanac_attenuation.json` holds that check. Note what it cost: an
+earlier version of this file claimed both slopes were below one at 12.5 and 3.3
+standard errors, from the uncorrected regression. The fusion head's compression
+was entirely an artefact of measurement error in the prior, and that half of
+the claim is withdrawn.
 
 `data/results/almanac_margin_test.json` holds that test, and it is worth saying
 what it replaced. An earlier reading of this screen said the heads overtake the
