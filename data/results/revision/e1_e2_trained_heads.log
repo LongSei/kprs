@@ -1,0 +1,47 @@
+F0_fusion_reproduce fold 0: cfg 0 ep 16
+F0_fusion_reproduce fold 1: cfg 0 ep 16
+F0_fusion_reproduce fold 2: cfg 0 ep 15
+F0_fusion_reproduce fold 3: cfg 0 ep 20
+F0_fusion_reproduce fold 4: cfg 0 ep 16
+F0_fusion_reproduce 0.6379
+E1a_fusion_pathway_onehot fold 0: cfg 0 ep 16
+E1a_fusion_pathway_onehot fold 1: cfg 0 ep 16
+E1a_fusion_pathway_onehot fold 2: cfg 0 ep 15
+E1a_fusion_pathway_onehot fold 3: cfg 0 ep 20
+E1a_fusion_pathway_onehot fold 4: cfg 0 ep 13
+E1a_fusion_pathway_onehot 0.6379
+E1b_fusion_gated_kernel_row fold 0: cfg 0 ep 19
+E1b_fusion_gated_kernel_row fold 1: cfg 0 ep 19
+E1b_fusion_gated_kernel_row fold 2: cfg 0 ep 13
+E1b_fusion_gated_kernel_row fold 3: cfg 0 ep 20
+E1b_fusion_gated_kernel_row fold 4: cfg 0 ep 17
+E1b_fusion_gated_kernel_row 0.6341
+E2a_fusion_residual fold 0: cfg 0 ep 19
+E2a_fusion_residual fold 1: cfg 0 ep 19
+E2a_fusion_residual fold 2: cfg 0 ep 15
+E2a_fusion_residual fold 3: cfg 0 ep 15
+E2a_fusion_residual fold 4: cfg 0 ep 19
+E2a_fusion_residual 0.6391
+E2b_fusion_residual_pathway fold 0: cfg 0 ep 19
+E2b_fusion_residual_pathway fold 1: cfg 0 ep 19
+E2b_fusion_residual_pathway fold 2: cfg 0 ep 15
+E2b_fusion_residual_pathway fold 3: cfg 0 ep 20
+E2b_fusion_residual_pathway fold 4: cfg 0 ep 19
+E2b_fusion_residual_pathway 0.6396
+E2c_fusion_residual_pathway_cellhist fold 0: cfg 0 ep 19
+E2c_fusion_residual_pathway_cellhist fold 1: cfg 2 ep 20
+E2c_fusion_residual_pathway_cellhist fold 2: cfg 2 ep 11
+E2c_fusion_residual_pathway_cellhist fold 3: cfg 2 ep 7
+E2c_fusion_residual_pathway_cellhist fold 4: cfg 2 ep 19
+E2c_fusion_residual_pathway_cellhist 0.6449
+E2d_ridge_raw_tuned 0.1631
+E2e_ridge_residual_tuned 0.1635
+F0_fusion_reproduce 0.6379 [0.6216461501407322, 0.653653068611448] rmse 2.231 {'kprs_vs_variant': {'mean_diff': 0.06115693805643363, 'a_wins': 239, 'n': 295, 'p': 5.905556464553781e-27}, 'variant_vs_cell_mean': {'mean_diff': -0.005756324244952569, 'a_wins': 70, 'n': 295, 'p': 9.691940240430096e-21}}
+E1a_fusion_pathway_onehot 0.6379 [0.6215497459766005, 0.6535966425957369] rmse 2.227 {'kprs_vs_variant': {'mean_diff': 0.06119287441501872, 'a_wins': 238, 'n': 295, 'p': 3.929639616726751e-27}, 'variant_vs_cell_mean': {'mean_diff': -0.005792260603537661, 'a_wins': 66, 'n': 295, 'p': 1.9730411567592884e-21}}
+E1b_fusion_gated_kernel_row 0.6341 [0.6183682657240707, 0.6497153041359384] rmse 2.263 {'kprs_vs_variant': {'mean_diff': 0.06497846872562746, 'a_wins': 252, 'n': 295, 'p': 7.393955758805426e-34}, 'variant_vs_cell_mean': {'mean_diff': -0.009577854914146394, 'a_wins': 61, 'n': 295, 'p': 8.388197515601983e-23}}
+E2a_fusion_residual 0.6391 [0.6228616074312809, 0.6547254513984953] rmse 2.082 {'kprs_vs_variant': {'mean_diff': 0.05997625675672177, 'a_wins': 240, 'n': 295, 'p': 3.117927659283965e-28}, 'variant_vs_cell_mean': {'mean_diff': -0.004575642945240689, 'a_wins': 96, 'n': 295, 'p': 5.011705828605904e-10}}
+E2b_fusion_residual_pathway 0.6396 [0.623516556135275, 0.655303208552518] rmse 2.077 {'kprs_vs_variant': {'mean_diff': 0.05946126186641964, 'a_wins': 239, 'n': 295, 'p': 8.829621540063113e-28}, 'variant_vs_cell_mean': {'mean_diff': -0.004060648054938585, 'a_wins': 97, 'n': 295, 'p': 2.6982080951102736e-08}}
+E2c_fusion_residual_pathway_cellhist 0.6449 [0.6286882794373737, 0.6601257579595574] rmse 2.077 {'kprs_vs_variant': {'mean_diff': 0.05420248275253951, 'a_wins': 231, 'n': 295, 'p': 4.459754622983032e-23}, 'variant_vs_cell_mean': {'mean_diff': 0.0011981310589415468, 'a_wins': 128, 'n': 295, 'p': 0.14259356804349135}}
+E2d_ridge_raw_tuned 0.1631 [0.15728781182525073, 0.16864290249667044] rmse 2.483 {'kprs_vs_variant': {'mean_diff': 0.5359739945935847, 'a_wins': 295, 'n': 295, 'p': 4.0001276240906105e-50}, 'variant_vs_cell_mean': {'mean_diff': -0.4805733807821036, 'a_wins': 0, 'n': 295, 'p': 4.0001276240906105e-50}}
+E2e_ridge_residual_tuned 0.1635 [0.15758205084095683, 0.16931227292530016] rmse 2.27 {'kprs_vs_variant': {'mean_diff': 0.5355397938700377, 'a_wins': 295, 'n': 295, 'p': 4.0001276240906105e-50}, 'variant_vs_cell_mean': {'mean_diff': -0.48013918005855655, 'a_wins': 0, 'n': 295, 'p': 4.0001276240906105e-50}}
+saved results/revision/e1_e2_trained_heads.json

@@ -1,0 +1,50 @@
+{
+  "test": "paired two-sided Wilcoxon signed-rank over per-drug PCC",
+  "comparisons": [
+    {
+      "comparison": "grouped: K-PRS vs cell mean",
+      "n_drugs": 295,
+      "mean_first": 0.6990618151422976,
+      "mean_second": 0.6436612013308168,
+      "mean_difference": 0.055400613811480745,
+      "first_wins": 209,
+      "p_value": 3.3081009324239566e-18
+    },
+    {
+      "comparison": "grouped: K-PRS vs interaction fusion",
+      "n_drugs": 295,
+      "mean_first": 0.6990618151422976,
+      "mean_second": 0.6379232442820887,
+      "mean_difference": 0.06113857086020896,
+      "first_wins": 239,
+      "p_value": 6.795692427125552e-27
+    },
+    {
+      "comparison": "grouped: interaction fusion vs cell mean",
+      "n_drugs": 295,
+      "mean_first": 0.6379232442820887,
+      "mean_second": 0.6436612013308168,
+      "mean_difference": -0.005737957048728214,
+      "first_wins": 69,
+      "p_value": 1.8062782432364915e-20
+    },
+    {
+      "comparison": "strict LODO: K-PRS vs cell mean",
+      "n_drugs": 295,
+      "mean_first": 0.708505766099229,
+      "mean_second": 0.6442318765679479,
+      "mean_difference": 0.0642738895312812,
+      "first_wins": 199,
+      "p_value": 2.039499899379234e-14
+    },
+    {
+      "comparison": "strict LODO: ridge head vs cell mean",
+      "n_drugs": 295,
+      "mean_first": 0.14803821644544135,
+      "mean_second": 0.6442318765679479,
+      "mean_difference": -0.4961936601225065,
+      "first_wins": 0,
+      "p_value": 4.000127624090611e-50
+    }
+  ]
+}

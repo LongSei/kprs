@@ -1,0 +1,8 @@
+E9 scale=0.25: sigma_c=0.005162 pcc=0.3668
+E9 scale=0.5: sigma_c=0.0073 pcc=0.1782
+E9 scale=1.0: sigma_c=0.01032 pcc=0.1207
+E9 scale=2.0: sigma_c=0.0146 pcc=0.0987
+E9 scale=4.0: sigma_c=0.02065 pcc=0.0882
+headline 0.7085038257748573 identity 0.7085038257748573 maxdiff 1.7763568394002505e-15
+Kc_submitted {'max_offdiag': 2.3207328270333024e-45, 'n_offdiag_gt_1e-6': 0, 'n_offdiag_gt_1e-3': 0, 'mean_self_weight_fraction': 1.0, 'min_self_weight_fraction': 1.0}
+saved results/revision/e8_e9_cell_kernel.json

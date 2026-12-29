@@ -1,0 +1,16 @@
+{
+  "note": "Legacy warm-start illustration, NOT a LODO result: HCC827 and its observed responses are present in the evidence matrix. Reported top-ten mean absolute error 0.21 log units, Recall@20 55 percent, drug-rank Spearman 0.596.",
+  "protocol": "warm-start",
+  "rows": [
+    {"rank": 1, "drug": "Romidepsin", "mechanism": "HDAC inhibitor", "predicted": -4.71, "observed": -5.80},
+    {"rank": 2, "drug": "Bortezomib", "mechanism": "Proteasome inhibitor", "predicted": -4.13, "observed": -4.10},
+    {"rank": 3, "drug": "Sepantronium", "mechanism": "IAP inhibitor", "predicted": -3.64, "observed": -3.90},
+    {"rank": 4, "drug": "Docetaxel", "mechanism": "Microtubule stabilizer", "predicted": -2.85, "observed": -3.00},
+    {"rank": 5, "drug": "Daporinad", "mechanism": "NAMPT inhibitor", "predicted": -2.67, "observed": -2.80},
+    {"rank": 6, "drug": "SN-38", "mechanism": "Topoisomerase I", "predicted": -2.63, "observed": -2.70},
+    {"rank": 7, "drug": "Vinblastine", "mechanism": "Microtubule disruptor", "predicted": -2.25, "observed": -2.40},
+    {"rank": 8, "drug": "Dinaciclib", "mechanism": "CDK inhibitor", "predicted": -2.11, "observed": -2.00},
+    {"rank": 9, "drug": "Dactinomycin", "mechanism": "DNA intercalator", "predicted": -1.98, "observed": -2.10},
+    {"rank": 10, "drug": "Vinorelbine", "mechanism": "Vinca alkaloid", "predicted": -1.78, "observed": -1.90}
+  ]
+}

@@ -1,0 +1,45 @@
+{
+    "note": "Recorded operation times for the 941x295 GDSCv2 protocol, CPU NumPy unless stated. Encoder inference is a one-time GPU cost that is cached. The trained-model update time is a reported comparison on different hardware and is labelled as such wherever it appears.",
+    "operations": [
+        {
+            "name": "predict and rank 295 drugs",
+            "seconds": 0.0029,
+            "scope": "CPU NumPy"
+        },
+        {
+            "name": "kernels and closed-form fit",
+            "seconds": 0.027,
+            "scope": "CPU NumPy"
+        },
+        {
+            "name": "encode one new query",
+            "seconds": 0.1,
+            "scope": "encoder inference"
+        },
+        {
+            "name": "evidence plus counterfactual search",
+            "seconds": 0.83,
+            "scope": "CPU NumPy"
+        },
+        {
+            "name": "full LODO sweep, 295 drugs",
+            "seconds": 3.05,
+            "scope": "CPU NumPy"
+        },
+        {
+            "name": "encode all drugs (ChemBERTa-2)",
+            "seconds": 15.0,
+            "scope": "encoder inference, one-time cached"
+        },
+        {
+            "name": "encode all cells (scGPT)",
+            "seconds": 30.0,
+            "scope": "encoder inference, one-time cached"
+        },
+        {
+            "name": "trained-model update (reported)",
+            "seconds": 4200.0,
+            "scope": "reported comparison, different hardware"
+        }
+    ]
+}

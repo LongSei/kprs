@@ -1,0 +1,13 @@
+{
+  "protocol": "941-cell x 295-drug GDSCv2 strict LODO, identical split and frozen features",
+  "note": "Component ablation recorded on the final 941-cell protocol. The exploratory sweeps over ECFP radius/bit width and additive pathway forms were run on the earlier 690-cell subset and are kept separately in drug_variants.json; the two are never pooled.",
+  "ladder": [
+    {"variant": "chemistry only, no pathway prior", "mean_pcc": 0.6561,
+     "cross_check": "equals epsilon = 1 in reviewer_analyses.epsilon_sensitivity_mean_pcc"},
+    {"variant": "pathway prior only, no chemistry", "mean_pcc": 0.6926},
+    {"variant": "ChemBERTa-2 + pathway", "mean_pcc": 0.6944},
+    {"variant": "ECFP4 + pathway", "mean_pcc": 0.7049},
+    {"variant": "full K-PRS (ECFP4 + ChemBERTa-2 + pathway)", "mean_pcc": 0.7085,
+     "cross_check": "equals main_result_full.json mean_pcc"}
+  ]
+}

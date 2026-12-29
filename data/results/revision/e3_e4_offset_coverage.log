@@ -1,0 +1,208 @@
+E4_coverage {
+ "n_drugs": 295,
+ "n_known": 231,
+ "n_unknown_like": 64,
+ "unknown_like_breakdown": {
+  "Other": 29,
+  "Unclassified": 35
+ },
+ "n_known_pathways": 22,
+ "known_pathway_sizes": {
+  "PI3K/MTOR signaling": 27,
+  "Other, kinases": 22,
+  "DNA replication": 21,
+  "ERK MAPK signaling": 15,
+  "Apoptosis regulation": 13,
+  "Genome integrity": 13,
+  "Cell cycle": 13,
+  "Chromatin histone methylation": 13,
+  "RTK signaling": 12,
+  "Chromatin histone acetylation": 10,
+  "Chromatin other": 10,
+  "Protein stability and degradation": 9,
+  "WNT signaling": 9,
+  "Mitosis": 8,
+  "EGFR signaling": 7,
+  "IGF1R signaling": 6,
+  "Metabolism": 6,
+  "Cytoskeleton": 5,
+  "Hormone-related": 5,
+  "p53 pathway": 4,
+  "JNK and p38 signaling": 2,
+  "ABL signaling": 1
+ },
+ "n_known_singletons": 1
+}
+E3_strict {
+ "kprs_kernel_offset": {
+  "mean_pcc": 0.7085038257748573,
+  "pcc_ci95": [
+   0.6944604050914768,
+   0.72181009006921
+  ],
+  "rmse_overall": 2.2935154332577956,
+  "mean_per_drug_rmse": 1.94530812880731,
+  "median_per_drug_rmse": 1.6646995227518724,
+  "rms_offset_error": 2.038923627750311,
+  "mean_abs_offset_error": 1.5232139557888196
+ },
+ "kprs_global_offset": {
+  "mean_pcc": 0.7085038257748573,
+  "pcc_ci95": [
+   0.6944604050914768,
+   0.72181009006921
+  ],
+  "rmse_overall": 2.5751519390584137,
+  "mean_per_drug_rmse": 2.1227897290694955,
+  "median_per_drug_rmse": 1.7092662655976236,
+  "rms_offset_error": 2.3393080243065034,
+  "mean_abs_offset_error": 1.7084772107068902
+ },
+ "cell_mean": {
+  "mean_pcc": 0.644231876567948,
+  "pcc_ci95": [
+   0.6277278549660962,
+   0.6604344746724206
+  ],
+  "rmse_overall": 2.624525268663223,
+  "mean_per_drug_rmse": 2.200771006323295,
+  "median_per_drug_rmse": 1.8099794303586558,
+  "rms_offset_error": 2.338703133540276,
+  "mean_abs_offset_error": 1.7152275866298006
+ }
+}
+E3_strict_paired_rmse {
+ "kprs_kernel_vs_global_offset": {
+  "mean_diff": -0.17748160026218537,
+  "a_lower": 170,
+  "a_higher": 125,
+  "n": 295,
+  "p": 7.841444436867781e-05
+ },
+ "kprs_vs_cell_mean": {
+  "mean_diff": -0.2554628775159849,
+  "a_lower": 200,
+  "a_higher": 95,
+  "n": 295,
+  "p": 1.5945238136112105e-10
+ }
+}
+E4_strict_by_annotation {
+ "annotated": {
+  "n": 231,
+  "kprs_mean_pcc": 0.7139621886562149,
+  "cell_mean_mean_pcc": 0.6394746914656737,
+  "paired_pcc": {
+   "mean_diff": 0.07448749719054122,
+   "a_lower": 69,
+   "a_higher": 162,
+   "n": 231,
+   "p": 2.386750832559816e-14
+  }
+ },
+ "unannotated": {
+  "n": 64,
+  "kprs_mean_pcc": 0.688802547249957,
+  "cell_mean_mean_pcc": 0.6614023415464696,
+  "paired_pcc": {
+   "mean_diff": 0.027400205703487418,
+   "a_lower": 27,
+   "a_higher": 37,
+   "n": 64,
+   "p": 0.10702971240697048
+  }
+ }
+}
+E3_grouped {
+ "kprs_kernel": {
+  "mean_pcc": 0.6990618151422975,
+  "pcc_ci95": [
+   0.6845696405717927,
+   0.7125786412177292
+  ],
+  "rmse_overall": 2.3725001086498825,
+  "mean_per_drug_rmse": 2.0142730887520868,
+  "median_per_drug_rmse": 1.7103004390692242,
+  "rms_offset_error": 2.1216960861553593,
+  "mean_abs_offset_error": 1.587122068818638
+ },
+ "kprs_global": {
+  "mean_pcc": 0.6990618151422975,
+  "pcc_ci95": [
+   0.6845696405717927,
+   0.7125786412177292
+  ],
+  "rmse_overall": 2.5890519823114055,
+  "mean_per_drug_rmse": 2.1373569111721626,
+  "median_per_drug_rmse": 1.7405838013743697,
+  "rms_offset_error": 2.3462090644054867,
+  "mean_abs_offset_error": 1.710176866802745
+ },
+ "cell_mean": {
+  "mean_pcc": 0.6436612013308165,
+  "pcc_ci95": [
+   0.6271538752894552,
+   0.6596682081627225
+  ],
+  "rmse_overall": 2.6315741950319533,
+  "mean_per_drug_rmse": 2.2042434537358946,
+  "median_per_drug_rmse": 1.8153574590453456,
+  "rms_offset_error": 2.3462390342948196,
+  "mean_abs_offset_error": 1.7177955775825446
+ },
+ "krr": {
+  "mean_pcc": 0.6619505027459954,
+  "pcc_ci95": [
+   0.6482277624639492,
+   0.6744160480432085
+  ],
+  "rmse_overall": 2.600570619163398,
+  "mean_per_drug_rmse": 2.249180250825184,
+  "median_per_drug_rmse": 1.881790568552379,
+  "rms_offset_error": 2.2201062728844985,
+  "mean_abs_offset_error": 1.6442770831295253
+ },
+ "interaction_fusion": {
+  "mean_pcc": 0.6379232442820888,
+  "pcc_ci95": [
+   0.6216733524710742,
+   0.6537209406994519
+  ],
+  "rmse_overall": 2.618409501075696,
+  "mean_per_drug_rmse": 2.2298422409136123,
+  "median_per_drug_rmse": 1.8493382323788237,
+  "rms_offset_error": 2.338469756201313,
+  "mean_abs_offset_error": 1.7523598343671036
+ }
+}
+E3_grouped_paired_rmse {
+ "kprs_vs_kprs_global": {
+  "mean_diff": -0.1230838224200758,
+  "a_lower": 166,
+  "a_higher": 129,
+  "n": 295,
+  "p": 0.001829934827658906
+ },
+ "kprs_vs_cell_mean": {
+  "mean_diff": -0.18997036498380793,
+  "a_lower": 205,
+  "a_higher": 90,
+  "n": 295,
+  "p": 2.255483095110961e-10
+ },
+ "kprs_vs_krr": {
+  "mean_diff": -0.23490716207309728,
+  "a_lower": 241,
+  "a_higher": 54,
+  "n": 295,
+  "p": 6.012916032722591e-26
+ },
+ "kprs_vs_interaction_fusion": {
+  "mean_diff": -0.21556915216152525,
+  "a_lower": 171,
+  "a_higher": 124,
+  "n": 295,
+  "p": 0.0014387084955250528
+ }
+}
+saved results/revision/e3_e4_offset_coverage.json

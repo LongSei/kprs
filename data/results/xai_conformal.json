@@ -1,0 +1,16 @@
+{
+  "conformal": {
+    "coverage": 0.9118954753755358,
+    "mean_width": 7.919089960797677,
+    "q": 3.9595449803988383,
+    "alpha": 0.1,
+    "n_calib_scores": 87137
+  },
+  "loo_faithfulness_spearman": 1.0,
+  "certificate": {
+    "robust": 80,
+    "fragile": 0,
+    "pct_robust": 1.0,
+    "mean_margin": 0.6975752985844098
+  }
+}
