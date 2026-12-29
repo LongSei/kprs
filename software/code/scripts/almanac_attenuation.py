@@ -171,13 +171,37 @@ def main() -> None:
               f"{row['fusion']['se_below_one']:7.2f}")
     out["sensitivity"] = sweep
     # Where each conclusion would fail, at the 2 SE line.
+    # How deep each bound goes. A reviewer who widens the interval will look,
+    # and the two bounds are not equally secure: measured in standard errors of
+    # R itself the ridge threshold is far clear of the lower arm while the
+    # fusion one is barely clear of the upper arm. Both still hold at 99.9%,
+    # which is worth checking rather than asserting either way.
+    h = rel["r_half_mean"]
+    sez = 1.0 / np.sqrt(max(rel["n_drugs_for_ci"] - 3, 1))
+    se_R = abs(2 / (1 + h) ** 2 * (1 - h ** 2) * sez)
+    out["se_of_R_delta_method"] = float(se_R)
+    out["intervals"] = {}
+    for lvl, crit in (("95", 1.959964), ("99", 2.575829), ("99.9", 3.290527)):
+        z0 = np.arctanh(h)
+        lo_l = 2 * np.tanh(z0 - crit * sez) / (1 + np.tanh(z0 - crit * sez))
+        hi_l = 2 * np.tanh(z0 + crit * sez) / (1 + np.tanh(z0 + crit * sez))
+        out["intervals"][lvl] = [float(lo_l), float(hi_l)]
     out["breaks_at_R"] = {}
     for key, tag in (("ridge_raw", "ridge"), ("fusion_raw", "fusion")):
         b = res[key]["T2"]["ols_slope"]; se = res[key]["T2"]["slope_se"]
         out["breaks_at_R"][tag] = {"below_one_needs_R_above": float(b + 2 * se),
                                    "in_ci": bool(lo <= b + 2 * se <= hi)}
-        print(f"    {tag}: reaches 2 SE below one at R = {b + 2 * se:.3f}"
-              f" ({'inside' if lo <= b + 2*se <= hi else 'outside'} the interval)")
+        thr = b + 2 * se
+        arm = lo if tag == "ridge" else hi
+        out["breaks_at_R"][tag]["se_of_R_beyond_nearest_arm"] = \
+            float(abs(thr - arm) / se_R)
+        out["breaks_at_R"][tag]["outside_all_intervals"] = all(
+            not (a_ <= thr <= b_) for a_, b_ in out["intervals"].values())
+        print(f"    {tag}: reaches 2 SE below one at R = {thr:.4f}"
+              f" ({'inside' if lo <= thr <= hi else 'outside'} the 95% interval,"
+              f" {abs(thr - arm) / se_R:.2f} SE(R) beyond its nearest arm,"
+              f" outside 99.9% too: "
+              f"{out['breaks_at_R'][tag]['outside_all_intervals']})")
 
     ratio_obs = res["fusion_raw"]["T2"]["ols_slope"] / res["ridge_raw"]["T2"]["ols_slope"]
     ratio_cor = slopes["fusion_raw"] / slopes["ridge_raw"]

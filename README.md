@@ -80,8 +80,11 @@ because the distance below one is `(R - b)/se` and so moves linearly with R. The
 reliability's own 95% interval across drugs is [0.788, 0.913]. Over it the ridge
 head stays between 6.1 and 9.9 standard errors below one, reaching two only at
 R = 0.653; the fusion head runs from 1.7 standard errors above one to 1.3 below
-it, reaching two only at R = 0.944. Both thresholds are outside the interval, so
-neither conclusion turns on where R sits inside it.
+it, reaching two only at R = 0.944. Both thresholds stay outside even a 99.9%
+interval, so neither conclusion turns on where R sits. They are not equally
+secure, though: in standard errors of R itself (0.031 by the delta method) the
+ridge threshold clears its arm by 4.3 and the fusion threshold by 1.0, so the
+compression result is the better bounded of the two.
 
 `data/results/almanac_attenuation.json` holds that check and the sweep. Two
 things about it are corrections to earlier versions of this file. It once

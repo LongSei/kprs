@@ -115,14 +115,33 @@
    }
   }
  ],
+ "se_of_R_delta_method": 0.030950348303767992,
+ "intervals": {
+  "95": [
+   0.7877304269817919,
+   0.9131291503760837
+  ],
+  "99": [
+   0.7557418400400974,
+   0.9245059482949319
+  ],
+  "99.9": [
+   0.7125294297233132,
+   0.9358541706037965
+  ]
+ },
  "breaks_at_R": {
   "ridge": {
    "below_one_needs_R_above": 0.653170634189496,
-   "in_ci": false
+   "in_ci": false,
+   "se_of_R_beyond_nearest_arm": 4.347545615912816,
+   "outside_all_intervals": true
   },
   "fusion": {
    "below_one_needs_R_above": 0.9443558739557849,
-   "in_ci": false
+   "in_ci": false,
+   "se_of_R_beyond_nearest_arm": 1.0089066037900642,
+   "outside_all_intervals": true
   }
  },
  "ratio": {
