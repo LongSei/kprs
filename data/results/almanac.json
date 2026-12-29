@@ -2110,6 +2110,601 @@
    "almanac_only": 65,
    "note": "65 of 81 compounds do not appear in GDSCv2, and the screen is a different laboratory, panel and response metric"
   },
-  "caveat": "only the ridge head was run here, not the interaction fusion head the paper also reports on GDSC; RMSE for the residual-target row is not meaningful because the cold-start offset is left at zero, and per-drug Pearson is invariant to it"
+  "caveat": "Both trained controls were run: a ridge head on the raw and the residual target, and the interaction fusion head on the raw target only, because the ridge run measured the residualisation effect at 0.0001 on this screen. RMSE for the residual-target row is not meaningful: the cold-start offset is left at zero and per-drug Pearson is invariant to it. In the fusion run 11 of 81 folds stopped at the 400-epoch ceiling rather than on their own early stopping, so for those folds the head was still improving when it was cut off; the other 70 converged. All three configurations were selected in some fold (45/28/8), so the per-fold architecture search was doing real work.",
+  "fusion_run": {
+   "where": "rented CPU box, AMD EPYC 7642, 24 effective cores, SMT on",
+   "cost_usd": 0.051,
+   "shards": 24,
+   "folds": 81,
+   "note": "folds sharded as separate processes, one thread each; the merge refused anything but a complete set with every held-out prediction finite"
+  }
+ },
+ "fusion_raw": {
+  "name": "fusion head",
+  "mean_pcc": 0.40061868894156866,
+  "ci": [
+   0.33641282513181825,
+   0.4647641507527346
+  ],
+  "mean_rmse": 16.71653568619413,
+  "n_drugs": 81,
+  "per_drug_pcc": [
+   0.5517882647122564,
+   0.7906476739142536,
+   0.5846958945841788,
+   0.36747371196580325,
+   0.4374775927645984,
+   0.3538513315850315,
+   0.7985024685018206,
+   0.8670977314360329,
+   0.7442111432946167,
+   0.9075429047219364,
+   0.48080106051018445,
+   0.20450619077007925,
+   0.3616137452767009,
+   0.19440637065240632,
+   0.490755845507405,
+   0.36717255564775764,
+   0.8026101397443697,
+   0.17404352473105952,
+   0.5720016139696634,
+   0.502199260748181,
+   0.4854204773119756,
+   0.8532988828719303,
+   -0.024337091292658604,
+   0.5066327659511725,
+   -0.1027149370992583,
+   0.35458455075726003,
+   0.7789143194893102,
+   0.056238022409263955,
+   0.46812657291591336,
+   0.023249849779844685,
+   0.038753572950525866,
+   0.793627055580836,
+   0.8186107549880198,
+   0.5475557788521664,
+   0.30937726610023486,
+   0.7241703672921947,
+   0.12335442100962107,
+   0.37132420955213186,
+   0.2104567987241879,
+   0.8220562364288353,
+   0.7386521950772577,
+   0.4784893940397263,
+   0.45691409018885476,
+   0.36150242446297187,
+   0.4759009611390906,
+   0.8734361700342611,
+   0.6673894142898499,
+   0.1964764333047491,
+   0.1929473646211431,
+   0.4569301834301203,
+   0.7952723331340161,
+   0.48901044937182425,
+   0.3852409331415373,
+   0.832717210593739,
+   0.3122246176671115,
+   0.2195722113946086,
+   -0.060526406297498274,
+   0.23057720831076783,
+   0.5276497934706817,
+   0.5161699059016605,
+   0.44154615785548035,
+   0.6061620373653257,
+   0.48180146596736506,
+   0.7332688503376332,
+   0.16281738036948482,
+   0.8097808418078335,
+   0.4949986017904453,
+   0.2788579058049219,
+   -0.15421289298378565,
+   0.11712346072007226,
+   0.015883713214554833,
+   0.4260036686845411,
+   0.00763052194502206,
+   0.21219313720032765,
+   -0.09579041279570774,
+   -0.12380508986570705,
+   0.0849753503633131,
+   -0.2009660959055003,
+   -0.21508371352167505,
+   0.20902302028303055,
+   0.29926010874177117
+  ],
+  "config_audit": [
+   {
+    "drug": 0,
+    "config": 2,
+    "epochs": 396,
+    "val_pcc": 0.56782
+   },
+   {
+    "drug": 1,
+    "config": 2,
+    "epochs": 400,
+    "val_pcc": 0.42304
+   },
+   {
+    "drug": 2,
+    "config": 2,
+    "epochs": 363,
+    "val_pcc": 0.35928
+   },
+   {
+    "drug": 3,
+    "config": 0,
+    "epochs": 396,
+    "val_pcc": 0.4426
+   },
+   {
+    "drug": 4,
+    "config": 1,
+    "epochs": 216,
+    "val_pcc": 0.31945
+   },
+   {
+    "drug": 5,
+    "config": 1,
+    "epochs": 69,
+    "val_pcc": 0.30026
+   },
+   {
+    "drug": 6,
+    "config": 2,
+    "epochs": 398,
+    "val_pcc": 0.55397
+   },
+   {
+    "drug": 7,
+    "config": 0,
+    "epochs": 391,
+    "val_pcc": 0.38636
+   },
+   {
+    "drug": 8,
+    "config": 2,
+    "epochs": 394,
+    "val_pcc": 0.44609
+   },
+   {
+    "drug": 9,
+    "config": 2,
+    "epochs": 399,
+    "val_pcc": 0.42726
+   },
+   {
+    "drug": 10,
+    "config": 2,
+    "epochs": 33,
+    "val_pcc": 0.25049
+   },
+   {
+    "drug": 11,
+    "config": 0,
+    "epochs": 399,
+    "val_pcc": 0.38614
+   },
+   {
+    "drug": 12,
+    "config": 2,
+    "epochs": 388,
+    "val_pcc": 0.43456
+   },
+   {
+    "drug": 13,
+    "config": 0,
+    "epochs": 399,
+    "val_pcc": 0.33631
+   },
+   {
+    "drug": 14,
+    "config": 0,
+    "epochs": 400,
+    "val_pcc": 0.44279
+   },
+   {
+    "drug": 15,
+    "config": 2,
+    "epochs": 400,
+    "val_pcc": 0.50586
+   },
+   {
+    "drug": 16,
+    "config": 2,
+    "epochs": 394,
+    "val_pcc": 0.56068
+   },
+   {
+    "drug": 17,
+    "config": 2,
+    "epochs": 98,
+    "val_pcc": 0.26519
+   },
+   {
+    "drug": 18,
+    "config": 2,
+    "epochs": 399,
+    "val_pcc": 0.36728
+   },
+   {
+    "drug": 19,
+    "config": 2,
+    "epochs": 399,
+    "val_pcc": 0.44663
+   },
+   {
+    "drug": 20,
+    "config": 2,
+    "epochs": 394,
+    "val_pcc": 0.4491
+   },
+   {
+    "drug": 21,
+    "config": 2,
+    "epochs": 386,
+    "val_pcc": 0.48895
+   },
+   {
+    "drug": 22,
+    "config": 2,
+    "epochs": 400,
+    "val_pcc": 0.45384
+   },
+   {
+    "drug": 23,
+    "config": 2,
+    "epochs": 389,
+    "val_pcc": 0.43983
+   },
+   {
+    "drug": 24,
+    "config": 2,
+    "epochs": 400,
+    "val_pcc": 0.49907
+   },
+   {
+    "drug": 25,
+    "config": 2,
+    "epochs": 322,
+    "val_pcc": 0.49912
+   },
+   {
+    "drug": 26,
+    "config": 0,
+    "epochs": 400,
+    "val_pcc": 0.49123
+   },
+   {
+    "drug": 27,
+    "config": 1,
+    "epochs": 398,
+    "val_pcc": 0.41503
+   },
+   {
+    "drug": 28,
+    "config": 2,
+    "epochs": 182,
+    "val_pcc": 0.30382
+   },
+   {
+    "drug": 29,
+    "config": 2,
+    "epochs": 388,
+    "val_pcc": 0.48134
+   },
+   {
+    "drug": 30,
+    "config": 0,
+    "epochs": 399,
+    "val_pcc": 0.40976
+   },
+   {
+    "drug": 31,
+    "config": 2,
+    "epochs": 388,
+    "val_pcc": 0.48952
+   },
+   {
+    "drug": 32,
+    "config": 2,
+    "epochs": 397,
+    "val_pcc": 0.58987
+   },
+   {
+    "drug": 33,
+    "config": 0,
+    "epochs": 399,
+    "val_pcc": 0.45407
+   },
+   {
+    "drug": 34,
+    "config": 2,
+    "epochs": 398,
+    "val_pcc": 0.42765
+   },
+   {
+    "drug": 35,
+    "config": 2,
+    "epochs": 315,
+    "val_pcc": 0.35762
+   },
+   {
+    "drug": 36,
+    "config": 0,
+    "epochs": 395,
+    "val_pcc": 0.405
+   },
+   {
+    "drug": 37,
+    "config": 0,
+    "epochs": 51,
+    "val_pcc": 0.27943
+   },
+   {
+    "drug": 38,
+    "config": 0,
+    "epochs": 386,
+    "val_pcc": 0.28702
+   },
+   {
+    "drug": 39,
+    "config": 0,
+    "epochs": 395,
+    "val_pcc": 0.45418
+   },
+   {
+    "drug": 40,
+    "config": 0,
+    "epochs": 399,
+    "val_pcc": 0.4989
+   },
+   {
+    "drug": 41,
+    "config": 2,
+    "epochs": 399,
+    "val_pcc": 0.44194
+   },
+   {
+    "drug": 42,
+    "config": 2,
+    "epochs": 399,
+    "val_pcc": 0.60429
+   },
+   {
+    "drug": 43,
+    "config": 0,
+    "epochs": 32,
+    "val_pcc": 0.30676
+   },
+   {
+    "drug": 44,
+    "config": 0,
+    "epochs": 46,
+    "val_pcc": 0.25558
+   },
+   {
+    "drug": 45,
+    "config": 0,
+    "epochs": 399,
+    "val_pcc": 0.37198
+   },
+   {
+    "drug": 46,
+    "config": 2,
+    "epochs": 396,
+    "val_pcc": 0.45856
+   },
+   {
+    "drug": 47,
+    "config": 2,
+    "epochs": 400,
+    "val_pcc": 0.41608
+   },
+   {
+    "drug": 48,
+    "config": 0,
+    "epochs": 54,
+    "val_pcc": 0.26892
+   },
+   {
+    "drug": 49,
+    "config": 1,
+    "epochs": 224,
+    "val_pcc": 0.30665
+   },
+   {
+    "drug": 50,
+    "config": 0,
+    "epochs": 397,
+    "val_pcc": 0.31422
+   },
+   {
+    "drug": 51,
+    "config": 0,
+    "epochs": 400,
+    "val_pcc": 0.37909
+   },
+   {
+    "drug": 52,
+    "config": 2,
+    "epochs": 362,
+    "val_pcc": 0.49577
+   },
+   {
+    "drug": 53,
+    "config": 0,
+    "epochs": 396,
+    "val_pcc": 0.39604
+   },
+   {
+    "drug": 54,
+    "config": 2,
+    "epochs": 386,
+    "val_pcc": 0.55809
+   },
+   {
+    "drug": 55,
+    "config": 1,
+    "epochs": 93,
+    "val_pcc": 0.26418
+   },
+   {
+    "drug": 56,
+    "config": 2,
+    "epochs": 321,
+    "val_pcc": 0.48553
+   },
+   {
+    "drug": 57,
+    "config": 2,
+    "epochs": 17,
+    "val_pcc": 0.25506
+   },
+   {
+    "drug": 58,
+    "config": 2,
+    "epochs": 255,
+    "val_pcc": 0.38794
+   },
+   {
+    "drug": 59,
+    "config": 2,
+    "epochs": 399,
+    "val_pcc": 0.40288
+   },
+   {
+    "drug": 60,
+    "config": 0,
+    "epochs": 30,
+    "val_pcc": 0.30314
+   },
+   {
+    "drug": 61,
+    "config": 0,
+    "epochs": 400,
+    "val_pcc": 0.41386
+   },
+   {
+    "drug": 62,
+    "config": 0,
+    "epochs": 372,
+    "val_pcc": 0.41099
+   },
+   {
+    "drug": 63,
+    "config": 0,
+    "epochs": 397,
+    "val_pcc": 0.54904
+   },
+   {
+    "drug": 64,
+    "config": 2,
+    "epochs": 397,
+    "val_pcc": 0.43656
+   },
+   {
+    "drug": 65,
+    "config": 0,
+    "epochs": 398,
+    "val_pcc": 0.41041
+   },
+   {
+    "drug": 66,
+    "config": 2,
+    "epochs": 393,
+    "val_pcc": 0.40641
+   },
+   {
+    "drug": 67,
+    "config": 2,
+    "epochs": 384,
+    "val_pcc": 0.41508
+   },
+   {
+    "drug": 68,
+    "config": 0,
+    "epochs": 69,
+    "val_pcc": 0.28054
+   },
+   {
+    "drug": 69,
+    "config": 2,
+    "epochs": 391,
+    "val_pcc": 0.52535
+   },
+   {
+    "drug": 70,
+    "config": 2,
+    "epochs": 395,
+    "val_pcc": 0.39679
+   },
+   {
+    "drug": 71,
+    "config": 1,
+    "epochs": 32,
+    "val_pcc": 0.20972
+   },
+   {
+    "drug": 72,
+    "config": 1,
+    "epochs": 400,
+    "val_pcc": 0.28049
+   },
+   {
+    "drug": 73,
+    "config": 2,
+    "epochs": 396,
+    "val_pcc": 0.39465
+   },
+   {
+    "drug": 74,
+    "config": 2,
+    "epochs": 395,
+    "val_pcc": 0.41602
+   },
+   {
+    "drug": 75,
+    "config": 0,
+    "epochs": 245,
+    "val_pcc": 0.3309
+   },
+   {
+    "drug": 76,
+    "config": 2,
+    "epochs": 399,
+    "val_pcc": 0.46179
+   },
+   {
+    "drug": 77,
+    "config": 2,
+    "epochs": 400,
+    "val_pcc": 0.40511
+   },
+   {
+    "drug": 78,
+    "config": 2,
+    "epochs": 398,
+    "val_pcc": 0.51448
+   },
+   {
+    "drug": 79,
+    "config": 1,
+    "epochs": 100,
+    "val_pcc": 0.27705
+   },
+   {
+    "drug": 80,
+    "config": 0,
+    "epochs": 54,
+    "val_pcc": 0.26169
+   }
+  ],
+  "vs_cell_mean": {
+   "wins": 16,
+   "n": 81,
+   "delta": -0.06460155571691466,
+   "statistic": 668.0,
+   "p": 2.9687661362489775e-06
+  }
  }
 }

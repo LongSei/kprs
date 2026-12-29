@@ -47,10 +47,18 @@ log IC50, and 65 of its 81 usable compounds absent from GDSCv2.
 | Per-cell-line mean | 0.4652 | [0.3954, 0.5308] |
 | Ridge head, raw target | 0.3086 | [0.2633, 0.3513] |
 | Ridge head, residual target | 0.3085 | [0.2631, 0.3512] |
+| Interaction fusion head | 0.4006 | [0.3364, 0.4648] |
 
-The head loses on 65 of 81 drugs, p = 1.5e-10 by a paired Wilcoxon. The two
-target forms differ by 0.0001, so the failure is not an artefact of target
-scaling. That run reuses the same frozen scGPT rows, so it varies the screen
+Both heads lose on 65 of 81 drugs, at p = 1.5e-10 and p = 3.0e-6 by a paired
+Wilcoxon. The fusion head's interval overlaps the prior's, so the paired test
+is what licenses the claim, not the intervals. The two ridge target forms
+differ by 0.0001, so the failure is not an artefact of target scaling.
+
+Where the heads win is the more telling number. Only 8 of their 16 wins each
+are the same drug, and on those shared drugs the per-cell-line mean itself
+scores 0.0494 against 0.5653 on the rest: the heads overtake the naive prior
+only where it has almost no signal. In the fusion run 11 of 81 folds stopped at
+the epoch ceiling rather than converging, so 0.4006 is a floor. That run reuses the same frozen scGPT rows, so it varies the screen
 and not the cell representation.
 
 ## What is here, and what is not

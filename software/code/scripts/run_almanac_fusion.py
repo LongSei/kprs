@@ -50,7 +50,13 @@ from torch import nn  # noqa: E402
 
 torch.set_num_threads(1)
 
-ROOT = Path(__file__).resolve().parents[3]
+# parents[3] is the repository root when this file sits in its usual place. A
+# shard copied to a rented box sits at /workspace/job, which has no fourth
+# parent, so indexing it raised IndexError and every shard died at import. The
+# first test of the payload missed it because the directory it ran from was
+# deep enough to have one.
+_parents = Path(__file__).resolve().parents
+ROOT = _parents[3] if len(_parents) > 3 else _parents[-1]
 if (ROOT / "software" / "code").is_dir():
     sys.path.insert(0, str(ROOT / "software" / "code"))
 
