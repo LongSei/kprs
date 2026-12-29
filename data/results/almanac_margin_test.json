@@ -1,0 +1,87 @@
+{
+ "n_permutations": 20000,
+ "ridge_raw": {
+  "name": "ridge head",
+  "n_drugs": 81,
+  "T1": {
+   "observed": -0.7908536585365853,
+   "null_mean": -0.8234111178861789,
+   "null_2.5pct": -0.8677743902439025,
+   "p_one_sided": 0.9138
+  },
+  "T2": {
+   "spearman_prior_head": 0.9009259259259259,
+   "p": 2.266593385287936e-30,
+   "ols_slope": 0.5872652848927974,
+   "slope_se": 0.032952674648349264
+  },
+  "T3": [
+   {
+    "quartile": 1,
+    "n": 20,
+    "prior_median": 0.05428277287076757,
+    "win_rate": 0.55
+   },
+   {
+    "quartile": 2,
+    "n": 20,
+    "prior_median": 0.3906349997552764,
+    "win_rate": 0.25
+   },
+   {
+    "quartile": 3,
+    "n": 20,
+    "prior_median": 0.5887674561121341,
+    "win_rate": 0.0
+   },
+   {
+    "quartile": 4,
+    "n": 21,
+    "prior_median": 0.8416103358689083,
+    "win_rate": 0.0
+   }
+  ]
+ },
+ "fusion_raw": {
+  "name": "fusion head",
+  "n_drugs": 81,
+  "T1": {
+   "observed": -0.1955510388437218,
+   "null_mean": -0.7100867502258356,
+   "null_2.5pct": -0.7871499548328816,
+   "p_one_sided": 1.0
+  },
+  "T2": {
+   "spearman_prior_head": 0.9143631436314363,
+   "p": 9.324968343486759e-33,
+   "ols_slope": 0.8596880559753585,
+   "slope_se": 0.042333908990213234
+  },
+  "T3": [
+   {
+    "quartile": 1,
+    "n": 20,
+    "prior_median": 0.05428277287076757,
+    "win_rate": 0.3
+   },
+   {
+    "quartile": 2,
+    "n": 20,
+    "prior_median": 0.3906349997552764,
+    "win_rate": 0.25
+   },
+   {
+    "quartile": 3,
+    "n": 20,
+    "prior_median": 0.5887674561121341,
+    "win_rate": 0.15
+   },
+   {
+    "quartile": 4,
+    "n": 21,
+    "prior_median": 0.8416103358689083,
+    "win_rate": 0.09523809523809523
+   }
+  ]
+ }
+}

@@ -54,11 +54,27 @@ Wilcoxon. The fusion head's interval overlaps the prior's, so the paired test
 is what licenses the claim, not the intervals. The two ridge target forms
 differ by 0.0001, so the failure is not an artefact of target scaling.
 
-Where the heads win is the more telling number. Only 8 of their 16 wins each
-are the same drug, and on those shared drugs the per-cell-line mean itself
-scores 0.0494 against 0.5653 on the rest: the heads overtake the naive prior
-only where it has almost no signal. In the fusion run 11 of 81 folds stopped at
-the epoch ceiling rather than converging, so 0.4006 is a floor. That run reuses the same frozen scGPT rows, so it varies the screen
+The heads fail by a slope, not by looking in the wrong place. Across all 81
+drugs each head's per-drug correlation rises steeply with the prior's own
+(rho = 0.90 and 0.91), so neither finds structure the prior misses; the
+regression slopes of head on prior are 0.59 +/- 0.03 and 0.86 +/- 0.04, below
+one by 12.5 and 3.3 standard errors. So a head falls further behind the easier
+a drug is, and its wins sit where the prior is weakest: by quartile of the
+prior's own score the ridge head wins 0.55, 0.25, 0.00, 0.00 and the fusion
+head 0.30, 0.25, 0.15, 0.10.
+
+`data/results/almanac_margin_test.json` holds that test, and it is worth saying
+what it replaced. An earlier reading of this screen said the heads overtake the
+prior only where it has almost no signal, from 8 drugs picked out after seeing
+which ones won, against their own 73-drug complement. Retested over all 81
+drugs with no subgroup, the margin declines no faster than the arithmetic of
+comparing head minus prior against prior already forces: the observed
+coefficient sits inside a 20,000-draw permutation null. The quartile pattern
+above is the slope, not competence on hard drugs, and the earlier sentence was
+withdrawn.
+
+In the fusion run 11 of 81 folds stopped at the epoch ceiling rather than
+converging, so 0.4006 is a floor. That run reuses the same frozen scGPT rows, so it varies the screen
 and not the cell representation.
 
 ## What is here, and what is not
