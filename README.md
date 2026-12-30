@@ -1,7 +1,7 @@
 # K-PRS: what a frozen single-cell foundation model is worth for cold-start drug response
 
 Code and recorded results for *"Mechanism Annotations, Not Foundation Embeddings,
-Drive Cold-Start Drug Response"*,
+Drive Cold-Start Drug Response Prediction"*,
 under review at the KDD 2027 AI for Sciences track.
 
 This is a measurement, and the measurement is negative. Given a drug the model
