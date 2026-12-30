@@ -1,7 +1,7 @@
 # K-PRS — a matched control for cold-start drug response
 
-Reference implementation for *"A Frozen Single-Cell Foundation Model
-Contributes Nothing to Cold-Start Drug Response: A Matched-Control Study"*,
+Reference implementation for *"Mechanism Annotations, Not Foundation Embeddings,
+Drive Cold-Start Drug Response"*,
 under review at the KDD 2027 AI for Sciences track.
 
 An earlier version of this code supported an ICLR 2027 submission that argued
