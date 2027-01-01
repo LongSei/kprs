@@ -1,6 +1,6 @@
 # K-PRS — a matched control for cold-start drug response
 
-Reference implementation for *"Mechanism Annotations, Not Foundation Embeddings,
+Reference implementation for *"Mechanism Annotations, Not Cell Representations,
 Drive Cold-Start Drug Response Prediction"*,
 under review at the KDD 2027 AI for Sciences track.
 
